@@ -1,33 +1,12 @@
-const cacheName = "DefaultCompany-RESIDENT-EVIL-Recreation-0.1";
-const contentToCache = [
-    "Build/Downloads.loader.js",
-    "Build/Downloads.framework.js",
-    "Build/Downloads.data",
-    "Build/Downloads.wasm",
-    "TemplateData/style.css"
-
-];
-
-self.addEventListener('install', function (e) {
-    console.log('[Service Worker] Install');
-    
-    e.waitUntil((async function () {
-      const cache = await caches.open(cacheName);
-      console.log('[Service Worker] Caching all: app shell and content');
-      await cache.addAll(contentToCache);
-    })());
-});
-
-self.addEventListener('fetch', function (e) {
-    e.respondWith((async function () {
-      let response = await caches.match(e.request);
-      console.log(`[Service Worker] Fetching resource: ${e.request.url}`);
-      if (response) { return response; }
-
-      response = await fetch(e.request);
-      const cache = await caches.open(cacheName);
-      console.log(`[Service Worker] Caching new resource: ${e.request.url}`);
-      cache.put(e.request, response.clone());
-      return response;
+// Earlier versions kept the first build in the browser forever.
+// This one deletes that copy and removes itself.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", event => {
+    event.waitUntil((async () => {
+        for (const name of await caches.keys())
+            if (name.includes("RESIDENT-EVIL-Recreation")) await caches.delete(name);
+        const pages = await self.clients.matchAll();
+        await self.registration.unregister();
+        for (const page of pages) page.navigate(page.url);
     })());
 });

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | RESIDENT-EVIL-Recreation</title>
+    <title>Resident Evil Recreation</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="manifest" href="manifest.webmanifest">
@@ -20,12 +20,6 @@
       <div id="unity-warning"> </div>
     </div>
     <script>
-      window.addEventListener("load", function () {
-        if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js");
-        }
-      });
-
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
@@ -57,12 +51,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Downloads.loader.js";
+      var loaderUrl = buildUrl + "/Resident-Evil.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Downloads.data",
-        frameworkUrl: buildUrl + "/Downloads.framework.js",
-        codeUrl: buildUrl + "/Downloads.wasm",
+        dataUrl: buildUrl + "/Resident-Evil.data",
+        frameworkUrl: buildUrl + "/Resident-Evil.framework.js",
+        codeUrl: buildUrl + "/Resident-Evil.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "RESIDENT-EVIL-Recreation",

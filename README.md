@@ -2,7 +2,7 @@
 
 A recreation of the mansion hall from the original *Resident Evil*, built in Unity with fixed cameras and tank controls.
 
-**[Play in the browser](https://bryannsss140101.github.io/Resident-Evil/)** (desktop, about 85 MB)
+**[Play in the browser](https://bryannsss140101.github.io/resident-evil-recreation/)** (desktop, about 85 MB)
 
 | | |
 | --- | --- |
